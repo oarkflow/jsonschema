@@ -1,0 +1,35 @@
+{
+    "type": "object",
+    "properties": {
+        "name": {
+            "type": "object",
+            "properties": {
+                "firstName": {
+                    "type": "string",
+                    "enum": [ "John", "Jane" ]
+                },
+                "middleName": {
+                    "type": "string"
+                },
+                "lastName": {
+                    "type": "string",
+                    "in": [ "query" ]
+                }
+            },
+            "required": [ "firstName" ]
+        },
+        "auth": {
+            "type": "object",
+            "properties": {
+                "token": {
+                    "type": "string",
+                    "in": [ "header" ],
+                    "field": "authorization"
+                }
+            },
+            "required": [ "token" ]
+        },
+        "age": { "type": "number", "in": [ "body" ] }
+    },
+    "required": [ "name", "age" ]
+}
