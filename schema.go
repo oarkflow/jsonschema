@@ -53,10 +53,12 @@ type Schema struct {
 	Contains    *Schema   `json:"contains,omitempty"`    // Schema for validating items in the array.
 
 	// Applying subschemas to objects keywords, see https://json-schema.org/draft/2020-12/json-schema-core#name-keywords-for-applying-subschemas
-	Properties           *SchemaMap `json:"properties,omitempty"`           // Definitions of properties for object types.
-	PatternProperties    *SchemaMap `json:"patternProperties,omitempty"`    // Definitions of properties for object types matched by specific patterns.
-	AdditionalProperties *Schema    `json:"additionalProperties,omitempty"` // Can be a boolean or a schema, controls additional properties handling.
-	PropertyNames        *Schema    `json:"propertyNames,omitempty"`        // Can be a boolean or a schema, controls property names validation.
+	Properties           *SchemaMap     `json:"properties,omitempty"`           // Definitions of properties for object types.
+	UI                   map[string]any `json:"ui,omitempty"`                   // UI schema for object types.
+	Order                *int           `json:"order,omitempty"`                // Order of properties in the UI schema.
+	PatternProperties    *SchemaMap     `json:"patternProperties,omitempty"`    // Definitions of properties for object types matched by specific patterns.
+	AdditionalProperties *Schema        `json:"additionalProperties,omitempty"` // Can be a boolean or a schema, controls additional properties handling.
+	PropertyNames        *Schema        `json:"propertyNames,omitempty"`        // Can be a boolean or a schema, controls property names validation.
 
 	// Any validation keywords, see https://json-schema.org/draft/2020-12/json-schema-validation#section-6.1
 	Type  SchemaType    `json:"type,omitempty"`  // Can be a single type or an array of types.

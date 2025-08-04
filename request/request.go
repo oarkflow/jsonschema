@@ -175,7 +175,7 @@ func Unmarshal(s *jsonschema.Schema, r *http.Request, dest any) error {
 		data = m
 	} else {
 		in := "body"
-		if s.In != nil && len(s.In) > 0 {
+		if len(s.In) > 0 {
 			in = s.In[0]
 		}
 		var err error
