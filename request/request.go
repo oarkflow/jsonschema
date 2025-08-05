@@ -227,6 +227,7 @@ func overrideFromRequest(r *http.Request, data map[string]any, schema *jsonschem
 				delete(data, key)
 			}
 		}
+
 		if len(propSchema.Type) > 0 && propSchema.Type[0] == "object" && propSchema.Properties != nil {
 			nested, ok := data[key].(map[string]any)
 			if !ok {
